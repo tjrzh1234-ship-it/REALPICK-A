@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>리얼픽(RealPick) — 부동산 경매·공매 AI 정보 플랫폼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Grounds */
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-lilac: #faf9fc;
+      --bg-dark: #080808;
+      --bg-dark-card: #171717;
+      --bg-navy: #101323;
+      --bg-navy-deep: #101222;
+
+      /* Ink */
+      --ink-primary: #111111;
+      --ink-lead: #171717;
+      --ink-black: #000000;
+      --ink-white: #ffffff;
+
+      /* Muted */
+      --muted-777: #777777;
+      --muted-888: #888888;
+      --muted-999: #999999;
+      --muted-aaa: #aaaaaa;
+      --dark-heading: #dddddd;
+      --dark-note: #bbbbbb;
+      --dark-body: #cccccc;
+      --navy-copy: #d9dce6;
+      --navy-lead: #cdd2df;
+
+      /* Hairlines */
+      --line-nav: #e5e5e5;
+      --line-light: #eeeeee;
+      --line-dark: #242424;
+      --line-pill: #252525;
+
+      /* States & Accents */
+      --accent-blue: #3984f7;
+      --accent-blue-soft: #d3e0ff;
+      --tag-sand: #e2d8c6;
+      --tag-cream: #f4eee6;
+      --grade-a: #3984f7;
+      --grade-b: #10b39e;
+      --grade-c: #d99b26;
+
+      /* Image grounds */
+      --img-hero: #242838;
+      --img-card: #282b33;
+      --img-render: #c8c8c4;
+      --img-avatar: #282828;
+
+      /* Radii */
+      --r-panel: 24px;
+      --r-badge: 20px;
+      --r-pill: 30px;
+      --r-card: 18px;
+      --r-review: 17px;
+      --r-ai: 12px;
+      --r-tile: 10px;
+      --r-track: 8px;
+      --r-tab: 7px;
+
+      /* Shadows */
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.13);
+      --shadow-ai: 0 8px 25px rgba(0, 0, 0, 0.07);
+      --shadow-badge: 0 8px 20px rgba(0, 0, 0, 0.07);
+
+      /* Layout */
+      --gutter: 16px;
+      --max-content: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 15px;
+      line-height: 1.53;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ================= NAVIGATION ================= */
+    .site-nav {
+      height: 76px;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--line-nav);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-name {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: var(--ink-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      padding: 4px 0;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--ink-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pill-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-pill);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .pill-outline:hover {
+      background: var(--bg-lilac);
+    }
+
+    .pill-black {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--r-pill);
+      background: var(--ink-black);
+      color: var(--ink-white);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      transition: opacity 150ms ease;
+    }
+
+    .pill-black:hover {
+      opacity: 0.86;
+    }
+
+    .pill-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--r-pill);
+      background: var(--ink-white);
+      color: var(--ink-black);
+      font-size: 15px;
+      line-height: 23px;
+      font-weight: 500;
+      transition: background 120ms ease;
+    }
+
+    .pill-white:hover {
+      background: #f0f2f7;
+    }
+
+    .pill-white .arrow-icon,
+    .pill-lilac .arrow-icon {
+      transition: transform 160ms ease;
+    }
+
+    .pill-white:hover .arrow-icon,
+    .pill-lilac:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    .pill-lilac {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--r-pill);
+      background: var(--bg-lilac);
+      color: var(--ink-primary);
+      font-size: 15px;
+      line-height: 23px;
+      font-weight: 500;
+      border: 1px solid var(--line-light);
+      transition: background 150ms ease;
+    }
+
+    .pill-lilac:hover {
+      background: #f1eff7;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      transition: background 150ms ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-lilac);
+    }
+
+    /* ================= PAGE SHELL ================= */
+    .page-stack {
+      padding: var(--gutter);
+      display: flex;
+      flex-direction: column;
+      gap: var(--gutter);
+    }
+
+    .panel {
+      border-radius: var(--r-panel);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      padding: 56px 24px 48px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 50px;
+      line-height: 60px;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+    }
+
+    .section-sub {
+      margin-top: 20px;
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    /* ================= HERO PANEL ================= */
+    .hero-panel {
+      background: var(--bg-navy);
+      min-height: 680px;
+      padding: 92px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(1100px, 96%);
+      height: 480px;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      transform: scale(1.04);
+      animation: heroZoom 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-bg-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, #101323 0%, rgba(16, 19, 35, 0.55) 45%, rgba(16, 19, 35, 0.92) 100%),
+        radial-gradient(ellipse at center, transparent 40%, #101323 95%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--navy-copy);
+      font-size: 13px;
+      line-height: 18px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    .hero-headline {
+      font-size: 72px;
+      line-height: 86px;
+      font-weight: 500;
+      letter-spacing: -2.2px;
+      color: var(--ink-white);
+      max-width: 900px;
+    }
+
+    .hero-headline .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-headline .line-inner {
+      display: block;
+      transform: translateY(105%);
+      animation: lineReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-headline .line-mask:nth-child(2) .line-inner {
+      animation-delay: 120ms;
+    }
+
+    .hero-copy {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--navy-copy);
+      max-width: 560px;
+      opacity: 0;
+      animation: fadeUp 450ms ease 360ms forwards;
+    }
+
+    /* Integrated Search Bar in Hero */
+    .hero-search-card {
+      margin-top: 34px;
+      width: 100%;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      animation: fadeUp 450ms ease 440ms forwards;
+      text-align: left;
+    }
+
+    .search-scope-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px 10px;
+      border-bottom: 1px solid var(--line-light);
+      flex-wrap: wrap;
+    }
+
+    .scope-tab {
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--muted-777);
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .scope-tab:hover {
+      color: var(--ink-primary);
+      background: var(--bg-lilac);
+    }
+
+    .scope-tab.is-active {
+      background: var(--bg-navy);
+      color: var(--ink-white);
+    }
+
+    .scope-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted-888);
+    }
+
+    .scope-count strong {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+    }
+
+    .search-field-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-lilac);
+      border-radius: 12px;
+      border: 1px solid var(--line-light);
+    }
+
+    .search-field-wrap:focus-within {
+      border-color: var(--accent-blue);
+      background: #ffffff;
+    }
+
+    .search-input {
+      width: 100%;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted-999);
+    }
+
+    .search-submit {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: var(--accent-blue);
+      color: var(--ink-white);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: filter 150ms ease;
+    }
+
+    .search-submit:hover {
+      filter: brightness(0.94);
+    }
+
+    .search-map-btn {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--bg-lilac);
+      border: 1px solid var(--line-nav);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .search-map-btn:hover {
+      background: #efedf6;
+    }
+
+    .hero-quick-tags {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 450ms ease 520ms forwards;
+    }
+
+    .quick-tag {
+      padding: 6px 13px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--navy-copy);
+      font-size: 13px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .quick-tag:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--ink-white);
+    }
+
+    /* ================= CATEGORY / TREND BAND ================= */
+    .trend-panel {
+      background: var(--bg-lilac);
+      padding: 44px 24px 48px;
+      text-align: center;
+    }
+
+    .trend-label {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-888);
+      margin-bottom: 20px;
+    }
+
+    .trend-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px;
+    }
+
+    .trend-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--line-light);
+      border-radius: var(--r-tile);
+      padding: 18px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .trend-tile:hover {
+      border-color: var(--accent-blue);
+      box-shadow: var(--shadow-badge);
+    }
+
+    .trend-img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--bg-lilac);
+    }
+
+    .trend-name {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .trend-meta {
+      font-size: 12px;
+      color: var(--muted-888);
+    }
+
+    /* ================= LISTINGS SHOWCASE (마감 임박 / 시세보다 싼 물건) ================= */
+    .listings-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--line-light);
+      padding: 56px 24px 64px;
+    }
+
+    .listings-header {
+      max-width: var(--max-content);
+      margin: 0 auto 32px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .listings-title {
+      font-size: 38px;
+      line-height: 46px;
+      font-weight: 500;
+      letter-spacing: -1.2px;
+      color: var(--ink-primary);
+    }
+
+    .listings-sub {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--muted-777);
+    }
+
+    .filter-track {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-lilac);
+      border: 1px solid var(--line-light);
+      border-radius: var(--r-track);
+      padding: 5px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 8px 16px;
+      border-radius: var(--r-tab);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--muted-777);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .filter-tab.is-active {
+      background: var(--accent-blue);
+      color: var(--ink-white);
+    }
+
+    .listing-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .prop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-light);
+      border-radius: var(--r-card);
+      padding: 16px;
+      box-shadow: var(--shadow-badge);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .prop-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: var(--shadow-card);
+    }
+
+    .prop-photo-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 210px;
+      background: var(--img-card);
+    }
+
+    .prop-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .prop-badges-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      background: var(--ink-white);
+      color: var(--ink-primary);
+    }
+
+    .tag-pill.is-urgent {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .tag-pill.is-discount {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .grade-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--grade-a);
+    }
+
+    .grade-chip.grade-b { background: var(--grade-b); }
+    .grade-chip.grade-c { background: var(--grade-c); }
+
+    .prop-body {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .prop-case {
+      font-size: 12px;
+      color: var(--muted-888);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prop-name {
+      margin-top: 6px;
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.6px;
+      color: var(--ink-primary);
+    }
+
+    .prop-addr {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted-777);
+    }
+
+    .prop-metrics {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted-888);
+    }
+
+    .metric-val {
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .metric-val.is-blue {
+      color: var(--accent-blue);
+    }
+
+    .prop-ai-mini {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-lilac);
+      border: 1px solid var(--line-light);
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--ink-lead);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .prop-ai-mini svg {
+      flex-shrink: 0;
+      color: var(--accent-blue);
+      margin-top: 1px;
+    }
+
+    /* ================= DEEP DETAIL PANEL (AI 의견 + 지난 경매 이력) ================= */
+    .info-panel {
+      background: var(--bg-navy-deep);
+      padding-bottom: 72px;
+    }
+
+    .info-panel .section-title {
+      color: var(--ink-white);
+    }
+
+    .info-panel .section-sub {
+      color: var(--muted-aaa);
+    }
+
+    .detail-card {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: var(--r-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .detail-top-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .detail-photo-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 360px;
+      background: var(--img-card);
+    }
+
+    .detail-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-photo-pills {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .detail-summary {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 4px;
+    }
+
+    .detail-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .detail-title {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+    }
+
+    .detail-desc {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 25px;
+      color: var(--muted-777);
+    }
+
+    .detail-price-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg-lilac);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .price-item-label {
+      font-size: 12px;
+      color: var(--muted-888);
+    }
+
+    .price-item-val {
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .price-item-val.accent {
+      color: var(--accent-blue);
+    }
+
+    /* AI 의견 Box */
+    .ai-opinion-box {
+      margin-top: 24px;
+      border: 1px solid var(--line-light);
+      border-radius: var(--r-ai);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-ai);
+      background: #ffffff;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ai-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .ai-title svg {
+      color: var(--accent-blue);
+    }
+
+    .ai-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .ai-col {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg-lilac);
+    }
+
+    .ai-col-head {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-col-head.pro { color: #10b39e; }
+    .ai-col-head.risk { color: #d9534f; }
+    .ai-col-head.check { color: var(--accent-blue); }
+
+    .ai-col p {
+      font-size: 13.5px;
+      line-height: 21px;
+      color: var(--ink-primary);
+    }
+
+    .ai-footnote {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted-999);
+    }
+
+    /* 같은 건물·단지의 지난 경매 이력 Table */
+    .history-wrap {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .history-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .history-table th {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted-999);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .history-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--line-light);
+      color: var(--ink-primary);
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rate-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-blue-soft);
+      color: #1648a0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ================= DARK FEATURES & MAP FINDER ================= */
+    .dark-panel {
+      background: var(--bg-dark);
+      padding-bottom: 72px;
+    }
+
+    .dark-panel .section-title {
+      color: var(--dark-heading);
+    }
+
+    .dark-panel .section-sub {
+      color: var(--muted-777);
+    }
+
+    .map-feature-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Interactive Map Canvas UI (HTML/CSS + JS) */
+    .map-canvas-box {
+      position: relative;
+      border-radius: var(--r-card);
+      background:
+        radial-gradient(circle at 25% 30%, rgba(57, 132, 247, 0.14), transparent 55%),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(0deg, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        #121624;
+      border: 1px solid var(--line-dark);
+      min-height: 430px;
+      overflow: hidden;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    .map-region-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      background: rgba(23, 23, 23, 0.9);
+      border: 1px solid var(--line-dark);
+      color: var(--ink-white);
+      font-size: 13px;
+    }
+
+    .map-legend {
+      display: flex;
+      gap: 8px;
+    }
+
+    .legend-chip {
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(255,255,255,0.08);
+      color: var(--dark-body);
+      font-size: 12px;
+    }
+
+    /* Stylized River & Road Lines */
+    .map-river {
+      position: absolute;
+      left: -10%;
+      top: 46%;
+      width: 120%;
+      height: 54px;
+      background: rgba(57, 132, 247, 0.14);
+      transform: rotate(-7deg);
+      pointer-events: none;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 7px 12px;
+      border-radius: var(--r-pill);
+      background: #171717;
+      border: 1.5px solid #3a3f54;
+      color: var(--ink-white);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+      z-index: 2;
+    }
+
+    .map-pin:hover,
+    .map-pin.is-active {
+      background: var(--accent-blue);
+      border-color: #ffffff;
+      transform: translate(-50%, -56%) scale(1.05);
+    }
+
+    .map-pin-sub {
+      font-weight: 400;
+      font-size: 11px;
+      opacity: 0.85;
+      margin-left: 4px;
+    }
+
+    .dark-prop-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dark-prop-photo-wrap {
+      position: relative;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--img-card);
+    }
+
+    .dark-prop-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dark-prop-title {
+      margin-top: 16px;
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 500;
+      color: var(--ink-white);
+      letter-spacing: -0.6px;
+    }
+
+    .dark-prop-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--muted-aaa);
+    }
+
+    .dark-prop-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .dark-label {
+      font-size: 12px;
+      color: var(--muted-aaa);
+    }
+
+    .dark-val {
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-white);
+    }
+
+    /* ================= STOREFIT 3D SECTION ================= */
+    .storefit-panel {
+      background: var(--bg-page);
+      padding-bottom: 64px;
+    }
+
+    .storefit-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .storefit-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .sf-card {
+      background: var(--bg-lilac);
+      border-radius: var(--r-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid var(--line-light);
+    }
+
+    .sf-img-wrap {
+      position: relative;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sf-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .sf-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--tag-cream);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .sf-title {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 500;
+      letter-spacing: -0.6px;
+    }
+
+    .sf-desc {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-777);
+    }
+
+    .sf-footer {
+      margin-top: 6px;
+      background: var(--bg-card);
+      border-radius: var(--r-badge);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-badge);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sf-area-label {
+      font-size: 11px;
+      color: var(--muted-888);
+    }
+
+    .sf-area-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .sf-btn {
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      background: var(--accent-blue);
+      color: var(--ink-white);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* 3D Room + Floorplan Overlay */
+    .sf-render-stage {
+      position: relative;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      height: 460px;
+      background: var(--img-render);
+    }
+
+    .sf-render-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sf-plan-overlay {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      bottom: 20px;
+      width: min(340px, 78%);
+      background:
+        linear-gradient(90deg, rgba(17,17,17,0.05) 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(0deg, rgba(17,17,17,0.05) 1px, transparent 1px) 0 0 / 20px 20px,
+        rgba(250, 249, 252, 0.94);
+      border-radius: 16px;
+      border: 1px solid var(--line-nav);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sf-plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sf-room-tag {
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      background: #ffffff;
+      border: 1px solid var(--line-light);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .sf-plan-diagram {
+      position: relative;
+      flex: 1;
+      margin: 16px 0;
+      border: 1.5px dashed #9aa0b2;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sf-furniture-block {
+      width: 110px;
+      height: 64px;
+      border-radius: 8px;
+      background: #2b2f3c;
+      color: #ffffff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sf-measure-line {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: var(--accent-blue);
+    }
+
+    .sf-measure-label {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ================= STATISTICS PANEL ================= */
+    .stats-panel {
+      background: var(--bg-navy);
+      padding-bottom: 64px;
+    }
+
+    .stats-panel .section-title {
+      color: var(--ink-white);
+    }
+
+    .stats-panel .section-sub {
+      color: var(--muted-aaa);
+    }
+
+    .stats-panel .section-sub strong {
+      color: var(--navy-lead);
+      font-weight: 500;
+    }
+
+    .stats-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: var(--r-card);
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 64px;
+      line-height: 76px;
+      font-weight: 500;
+      letter-spacing: -2px;
+      color: var(--ink-primary);
+    }
+
+    .stat-cap {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--muted-777);
+    }
+
+    /* ================= REVIEWS PANEL ================= */
+    .reviews-panel {
+      background: var(--bg-dark);
+      padding-bottom: 68px;
+    }
+
+    .reviews-panel .section-title {
+      color: var(--ink-white);
+    }
+
+    .reviews-panel .section-sub {
+      color: var(--muted-777);
+    }
+
+    .reviews-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-review);
+      padding: 24px;
+      transition: border-color 200ms ease;
+    }
+
+    .review-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--img-avatar);
+    }
+
+    .review-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-white);
+    }
+
+    .review-meta {
+      font-size: 13px;
+      color: var(--muted-888);
+    }
+
+    .review-title {
+      margin-top: 18px;
+      font-size: 22px;
+      line-height: 29px;
+      font-weight: 500;
+      letter-spacing: -0.6px;
+      color: var(--ink-white);
+    }
+
+    .review-body {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--dark-body);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer-panel {
+      background: var(--bg-navy-deep);
+      padding: 56px 36px 36px;
+      color: var(--ink-white);
+    }
+
+    .footer-grid {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 0.8fr 0.8fr 0.8fr;
+      gap: 48px;
+    }
+
+    .footer-brand {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .footer-desc {
+      margin-top: 16px;
+      font-size: 18px;
+      line-height: 28px;
+      color: var(--muted-777);
+    }
+
+    .footer-col-title {
+      font-size: 14px;
+      color: var(--muted-777);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-blue-soft);
+    }
+
+    .footer-bottom {
+      max-width: var(--max-content);
+      margin: 48px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 19px;
+      color: var(--muted-888);
+    }
+
+    .footer-info-badge {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      background: var(--accent-blue-soft);
+      color: var(--bg-navy);
+      font-weight: 700;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes lineReveal {
+      to { transform: translateY(0); }
+    }
+
+    @keyframes heroZoom {
+      to { transform: scale(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-headline .line-inner,
+      .hero-bg-img,
+      .hero-copy,
+      .hero-search-card,
+      .hero-quick-tags {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1100px) {
+      .nav-links { gap: 15px; }
+      .footer-grid { gap: 28px; }
+      .listing-grid { grid-template-columns: repeat(2, 1fr); }
+      .detail-top-grid { grid-template-columns: 1fr; }
+      .storefit-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .site-nav {
+        height: auto;
+        padding: 16px;
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .nav-link {
+        justify-content: center;
+        border: 1px solid var(--line-light);
+        border-radius: 10px;
+        height: 42px;
+      }
+      .hero-headline {
+        font-size: 44px;
+        line-height: 54px;
+        letter-spacing: -1.4px;
+      }
+      .section-title {
+        font-size: 34px;
+        line-height: 42px;
+      }
+      .search-input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .trend-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .listing-grid,
+      .ai-columns,
+      .map-feature-grid,
+      .storefit-cards,
+      .stats-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="site-nav">
+    <a href="#" class="nav-brand" aria-label="리얼픽 홈">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#000000" />
+        <path d="M7 17V7H13.5C15.4 7 16.5 8.1 16.5 9.8C16.5 11.4 15.4 12.5 13.5 12.5H10V17H7ZM10 10.2H13C13.7 10.2 14.1 9.8 14.1 9.2C14.1 8.6 13.7 8.2 13 8.2H10V10.2ZM13.3 12.5L16.8 17H13.9L10.8 12.5H13.3Z" fill="#ffffff" />
+      </svg>
+      <span class="nav-brand-name">리얼픽</span>
+    </a>
+
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#listings" class="nav-link">법원경매</a>
+      <a href="#listings" class="nav-link">온비드 공매</a>
+      <a href="#map-finder" class="nav-link">지도 검색</a>
+      <a href="#ai-detail" class="nav-link">AI 의견</a>
+      <a href="#storefit" class="nav-link">스토어핏</a>
+      <a href="#reviews" class="nav-link">워치리스트</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#map-finder" class="pill-outline">지도에서 찾기</a>
+      <a href="#listings" class="pill-black">무료 시작하기</a>
+      <button type="button" class="icon-btn" aria-label="알림">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-stack">
+    <!-- 1. HERO + INTEGRATED SEARCH -->
+    <section class="panel hero-panel" aria-label="통합 검색 및 메인 소개">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <img
+          src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/0.webp"
+          alt="illustration: softly shaded 3D architectural model of a Korean city skyline"
+          data-img="0"
+          class="hero-bg-img"
+        />
+      </div>
+
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>법원경매 28,412건 · 온비드 공매 3,190건 실시간 동기화</span>
+      </div>
+
+      <h1 class="hero-headline">
+        <span class="line-mask"><span class="line-inner">부동산 경매·공매</span></span>
+        <span class="line-mask"><span class="line-inner">데이터와 AI로 한눈에</span></span>
+      </h1>
+
+      <p class="hero-copy">
+        공고 물건부터 공고 전 예정 물건, 온비드 공매까지 한곳에서 검색하세요.<br />
+        주변 실거래 시세 할인율, 예상 낙찰가, A~E 등급과 AI 의견까지 바로 확인합니다.
+      </p>
+
+      <form class="hero-search-card" id="heroSearchForm" aria-label="물건 검색">
+        <div class="search-scope-tabs" role="tablist" aria-label="물건 유형 선택">
+          <button type="button" class="scope-tab is-active" data-scope="all">전체 통합</button>
+          <button type="button" class="scope-tab" data-scope="court">법원경매 (공고)</button>
+          <button type="button" class="scope-tab" data-scope="upcoming">공고 전 예정물건</button>
+          <button type="button" class="scope-tab" data-scope="onbid">온비드 공매</button>
+          <span class="scope-count">검색 가능 <strong>31,602건</strong></span>
+        </div>
+        <div class="search-input-row">
+          <div class="search-field-wrap">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#777777" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              class="search-input"
+              id="searchInput"
+              placeholder="지역, 아파트·단지명, 주소 또는 사건번호 (예: 송파동, 2024타경51823)"
+              aria-label="지역, 주소, 사건번호 입력"
+            />
+          </div>
+          <button type="submit" class="search-submit">물건 검색</button>
+          <a href="#map-finder" class="search-map-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+            지도 찾기
+          </a>
+        </div>
+      </form>
+
+      <div class="hero-quick-tags">
+        <button type="button" class="quick-tag" data-query="송파동">#송파동 아파트</button>
+        <button type="button" class="quick-tag" data-query="2024타경">#마감 임박 D-3</button>
+        <button type="button" class="quick-tag" data-query="할인">#시세 대비 20% 이상 할인</button>
+        <button type="button" class="quick-tag" data-query="공매">#온비드 상가 공매</button>
+      </div>
+    </section>
+
+    <!-- 2. CATEGORY TREND STRIP -->
+    <section class="panel trend-panel" aria-label="용도별 빠른 탐색">
+      <div class="trend-label">용도별 경매·공매 바로가기</div>
+      <div class="trend-grid">
+        <a href="#listings" class="trend-tile">
+          <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/1.webp" alt="illustration: isometric 3D apartment building model" data-img="1" class="trend-img" />
+          <span class="trend-name">아파트</span>
+          <span class="trend-meta">6,420건</span>
+        </a>
+        <a href="#listings" class="trend-tile">
+          <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/2.webp" alt="illustration: isometric 3D modern white house model" data-img="1" class="trend-img" />
+          <span class="trend-name">주택·빌라</span>
+          <span class="trend-meta">8,150건</span>
+        </a>
+        <a href="#listings" class="trend-tile">
+          <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/3.webp" alt="illustration: isometric 3D commercial store block model" data-img="1" class="trend-img" />
+          <span class="trend-name">상가·근린</span>
+          <span class="trend-meta">4,890건</span>
+        </a>
+        <a href="#listings" class="trend-tile">
+          <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/4.webp" alt="illustration: isometric 3D slender high-rise tower model" data-img="1" class="trend-img" />
+          <span class="trend-name">오피스텔</span>
+          <span class="trend-meta">3,210건</span>
+        </a>
+        <a href="#listings" class="trend-tile">
+          <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/5.webp" alt="illustration: isometric 3D beige commercial building model" data-img="1" class="trend-img" />
+          <span class="trend-name">토지·임야</span>
+          <span class="trend-meta">5,940건</span>
+        </a>
+        <a href="#listings" class="trend-tile">
+          <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/6.webp" alt="illustration: isometric 3D industrial plant with chimney" data-img="1" class="trend-img" />
+          <span class="trend-name">공장·창고</span>
+          <span class="trend-meta">2,992건</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. CURATED LISTING CARDS (마감 임박 / 시세보다 싼 물건) -->
+    <section class="panel listings-panel" id="listings" aria-label="추천 경매 및 공매 물건 목록">
+      <div class="listings-header">
+        <div>
+          <h2 class="listings-title">지금 주목할 경매·공매 물건</h2>
+          <p class="listings-sub">주변 실거래 시세 할인율과 유사 물건 낙찰 데이터로 계산한 예상 낙찰가·등급을 확인하세요.</p>
+        </div>
+        <div class="filter-track" role="tablist" aria-label="물건 필터">
+          <button type="button" class="filter-tab is-active" data-filter="all">전체 추천</button>
+          <button type="button" class="filter-tab" data-filter="urgent">마감 임박</button>
+          <button type="button" class="filter-tab" data-filter="cheap">시세보다 싼 물건</button>
+          <button type="button" class="filter-tab" data-filter="onbid">온비드 공매</button>
+        </div>
+      </div>
+
+      <div class="listing-grid" id="listingGrid">
+        <!-- Card 1 -->
+        <article class="prop-card" data-category="urgent cheap">
+          <div class="prop-photo-wrap">
+            <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/7.jpg" alt="송파동 아파트 거실 및 외관" data-img="3" class="prop-photo" />
+            <div class="prop-badges-top">
+              <div class="badge-group">
+                <span class="tag-pill is-urgent">마감 D-2</span>
+                <span class="tag-pill is-discount">시세 대비 -24%</span>
+              </div>
+              <span class="grade-chip" title="리얼픽 종합 A등급">A</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-case">
+              <span>서울동부 2024타경51823</span>
+              <span>매각기일 2025.05.12</span>
+            </div>
+            <h3 class="prop-name">송파동 헬리오시티 108동 15층</h3>
+            <p class="prop-addr">서울 송파구 송파동 · 전용 84.98㎡ · 유찰 1회</p>
+            <div class="prop-metrics">
+              <div>
+                <div class="metric-label">최저매각가 (감정 18.5억)</div>
+                <div class="metric-val">14억 8,000만원</div>
+              </div>
+              <div>
+                <div class="metric-label">AI 예상 낙찰가</div>
+                <div class="metric-val is-blue">17억 1,200만원</div>
+              </div>
+            </div>
+            <div class="prop-ai-mini">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+              </svg>
+              <span><strong>AI 의견:</strong> 말소기준권리 이후 후순위 임차인으로 인수 부담 없음. 최근 실거래 대비 안전마진 확보.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="prop-card" data-category="cheap">
+          <div class="prop-photo-wrap">
+            <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/8.jpg" alt="마포구 신수동 아파트 단지" data-img="2" class="prop-photo" />
+            <div class="prop-badges-top">
+              <div class="badge-group">
+                <span class="tag-pill">법원경매</span>
+                <span class="tag-pill is-discount">시세 대비 -31%</span>
+              </div>
+              <span class="grade-chip" title="리얼픽 종합 A등급">A</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-case">
+              <span>서울서부 2024타경44019</span>
+              <span>매각기일 2025.05.19</span>
+            </div>
+            <h3 class="prop-name">마포 신수동 밤섬경남아너스빌</h3>
+            <p class="prop-addr">서울 마포구 신수동 · 전용 59.94㎡ · 유찰 2회</p>
+            <div class="prop-metrics">
+              <div>
+                <div class="metric-label">최저매각가 (감정 12.2억)</div>
+                <div class="metric-val">7억 8,080만원</div>
+              </div>
+              <div>
+                <div class="metric-label">AI 예상 낙찰가</div>
+                <div class="metric-val is-blue">10억 9,500만원</div>
+              </div>
+            </div>
+            <div class="prop-ai-mini">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+              </svg>
+              <span><strong>AI 의견:</strong> 2회 유찰로 가격 메리트 우수. 관리비 체납 여부만 입찰 전 현장 확인 권장.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="prop-card" data-category="urgent onbid">
+          <div class="prop-photo-wrap">
+            <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/9.jpg" alt="분당 정자동 1층 근린상가" data-img="2" class="prop-photo" />
+            <div class="prop-badges-top">
+              <div class="badge-group">
+                <span class="tag-pill is-urgent">마감 D-1</span>
+                <span class="tag-pill">온비드 공매</span>
+              </div>
+              <span class="grade-chip grade-b" title="리얼픽 종합 B등급">B</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-case">
+              <span>캠코 2025-04128-001</span>
+              <span>입찰마감 2025.05.11</span>
+            </div>
+            <h3 class="prop-name">분당 정자동 카페거리 1층 상가</h3>
+            <p class="prop-addr">경기 성남시 분당구 · 전용 46.20㎡ · 공매 3회차</p>
+            <div class="prop-metrics">
+              <div>
+                <div class="metric-label">최저입찰가 (감정 8.4억)</div>
+                <div class="metric-val">6억 7,200만원</div>
+              </div>
+              <div>
+                <div class="metric-label">AI 예상 낙찰가</div>
+                <div class="metric-val is-blue">7억 3,800만원</div>
+              </div>
+            </div>
+            <div class="prop-ai-mini">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+              </svg>
+              <span><strong>AI 의견:</strong> 공실 상태로 즉시 임대 가능. 스토어핏으로 카페·베이커리 24석 배치 시뮬레이션 지원.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. DETAILED INFO PANEL (AI 의견 + 같은 단지 지난 경매 이력) -->
+    <section class="panel info-panel" id="ai-detail" aria-label="물건 상세 분석 및 AI 의견">
+      <div class="section-head">
+        <h2 class="section-title">AI 의견과 단지 경매 이력</h2>
+        <p class="section-sub">
+          복잡한 매각물건명세서와 등기부등본을 AI가 분석해 장점·위험 요소·입찰 전 확인사항을 정리합니다.<br />
+          같은 건물·단지의 지난 경매 낙찰 이력까지 한 화면에서 비교하세요.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="detail-card">
+          <div class="detail-top-grid">
+            <div class="detail-photo-wrap">
+              <img
+                src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/10.jpg"
+                alt="송파동 아파트 밝은 남향 거실 내부 사진"
+                data-img="3"
+                class="detail-photo"
+              />
+              <div class="detail-photo-pills">
+                <span class="tag-pill">법원경매 · 서울동부 2024타경51823</span>
+                <span class="tag-pill">★ 실거래 시세 19.4억</span>
+              </div>
+            </div>
+
+            <div class="detail-summary">
+              <div>
+                <div class="detail-title-row">
+                  <h3 class="detail-title">송파동 헬리오시티 아파트</h3>
+                  <span class="grade-chip" style="width:36px;height:36px;font-size:16px;">A</span>
+                </div>
+                <p class="detail-desc">
+                  전면 남향, 넓은 창으로 채광이 좋은 84㎡(33평형) 타입. 송파역 도보 4분 거리이며 초등학교·대형마트 인접으로 실거주 및 투자 수요가 꾸준한 단지입니다.
+                </p>
+
+                <div class="detail-price-box">
+                  <div>
+                    <div class="price-item-label">최저매각가</div>
+                    <div class="price-item-val">14.8억</div>
+                  </div>
+                  <div>
+                    <div class="price-item-label">시세 할인율</div>
+                    <div class="price-item-val accent">-23.7%</div>
+                  </div>
+                  <div>
+                    <div class="price-item-label">예상 낙찰가</div>
+                    <div class="price-item-val accent">17.12억</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="#storefit" class="pill-black">이 물건 스토어핏 3D 열기</a>
+                <a href="#map-finder" class="pill-lilac">주변 실거래 지도 보기</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 의견 -->
+          <div class="ai-opinion-box">
+            <div class="ai-header">
+              <div class="ai-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+                </svg>
+                리얼픽 AI 의견
+              </div>
+              <span class="tag-pill" style="background:var(--bg-lilac);border:1px solid var(--line-light);">문서 4건 분석 완료 · 등기부·현황조사서·매각물건명세서</span>
+            </div>
+
+            <div class="ai-columns">
+              <div class="ai-col">
+                <div class="ai-col-head pro">장점</div>
+                <p>인근 최근 3개월 실거래 평균(19.4억) 대비 최저가가 약 24% 낮게 형성되어 있습니다. 대항력 있는 임차인이 없어 권리관계가 깨끗합니다.</p>
+              </div>
+              <div class="ai-col">
+                <div class="ai-col-head risk">위험 요소</div>
+                <p>소유자 점유 상태로 명도 협의가 필요합니다. 인기 단지 특성상 2회차 입찰 경쟁률이 12:1 이상 높아질 가능성이 있습니다.</p>
+              </div>
+              <div class="ai-col">
+                <div class="ai-col-head check">입찰 전 확인할 것</div>
+                <p>관리사무소에서 장기 미납 공용관리비 금액을 확인하고, 최근 1개월 내 급매 호가와 예상 낙찰가(17.12억) 차이를 점검하세요.</p>
+              </div>
+            </div>
+            <p class="ai-footnote">리얼픽 AI는 법원 공고 원문과 국토부 실거래 데이터를 기반으로 요약합니다. 최종 입찰 판단은 이용자 본인의 책임 하에 이루어져야 합니다.</p>
+          </div>
+
+          <!-- 같은 건물·단지의 지난 경매 이력 -->
+          <div class="history-wrap">
+            <div class="history-head">
+              <h4 class="history-title">같은 단지 지난 경매 이력 (최근 3건)</h4>
+              <span style="font-size:13px;color:var(--muted-888);">평균 낙찰가율 92.4% · 평균 응찰자 9.3명</span>
+            </div>
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>사건번호</th>
+                  <th>매각일자</th>
+                  <th>동·층 / 면적</th>
+                  <th>감정가</th>
+                  <th>낙찰가</th>
+                  <th>낙찰가율</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2024타경31042</td>
+                  <td>2025.02.18</td>
+                  <td>204동 11층 · 84.98㎡</td>
+                  <td>18억 2,000만원</td>
+                  <td><strong>17억 0,500만원</strong></td>
+                  <td><span class="rate-pill">93.7%</span></td>
+                </tr>
+                <tr>
+                  <td>2024타경18904</td>
+                  <td>2024.11.05</td>
+                  <td>312동 22층 · 84.95㎡</td>
+                  <td>18억 0,000만원</td>
+                  <td><strong>16억 6,100만원</strong></td>
+                  <td><span class="rate-pill">92.3%</span></td>
+                </tr>
+                <tr>
+                  <td>2023타경60211</td>
+                  <td>2024.07.22</td>
+                  <td>105동 7층 · 84.98㎡</td>
+                  <td>17억 5,000만원</td>
+                  <td><strong>15억 9,800만원</strong></td>
+                  <td><span class="rate-pill">91.3%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MAP FINDER (지도에서 물건 찾기) -->
+    <section class="panel dark-panel" id="map-finder" aria-label="지도에서 물건 찾기">
+      <div class="section-head">
+        <h2 class="section-title">지도에서 물건 찾기</h2>
+        <p class="section-sub">
+          관심 지역의 법원경매, 예정물건, 온비드 공매를 지도 위 핀으로 바로 비교하세요.<br />
+          핀을 클릭하면 예상 낙찰가와 할인율 요약 카드를 즉시 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="map-feature-grid">
+        <div class="map-canvas-box" role="region" aria-label="서울 송파·강남 경매 물건 지도 미리보기">
+          <div class="map-river" aria-hidden="true"></div>
+          <div class="map-toolbar">
+            <div class="map-region-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3984f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+              서울특별시 송파구 · 강남구 일대
+            </div>
+            <div class="map-legend">
+              <span class="legend-chip">법원경매 42</span>
+              <span class="legend-chip">공매 9</span>
+              <span class="legend-chip">예정 14</span>
+            </div>
+          </div>
+
+          <!-- Interactive Pins -->
+          <button type="button" class="map-pin is-active" style="top:42%; left:58%;" data-pin="0">
+            14.8억 <span class="map-pin-sub">-24%</span>
+          </button>
+          <button type="button" class="map-pin" style="top:64%; left:34%;" data-pin="1">
+            9.2억 <span class="map-pin-sub">-29%</span>
+          </button>
+          <button type="button" class="map-pin" style="top:32%; left:28%;" data-pin="2">
+            6.7억 <span class="map-pin-sub">공매</span>
+          </button>
+          <button type="button" class="map-pin" style="top:72%; left:72%;" data-pin="3">
+            11.4억 <span class="map-pin-sub">예정</span>
+          </button>
+
+          <div style="z-index:2; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted-aaa);">
+            <span>핀을 눌러 우측 물건 정보를 전환해 보세요</span>
+            <span>실거래가 레이어 ON</span>
+          </div>
+        </div>
+
+        <aside class="dark-prop-card" id="mapPreviewCard" aria-live="polite">
+          <div>
+            <div class="dark-prop-photo-wrap">
+              <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/11.jpg" alt="선택된 지도 물건 사진" data-img="2" class="dark-prop-photo" id="mapCardImg" />
+              <div class="prop-badges-top">
+                <span class="tag-pill" id="mapCardType">법원경매 · A등급</span>
+                <span class="tag-pill is-discount" id="mapCardDisc">시세 -24%</span>
+              </div>
+            </div>
+            <h3 class="dark-prop-title" id="mapCardTitle">송파동 헬리오시티 108동</h3>
+            <p class="dark-prop-sub" id="mapCardSub">서울 송파구 송파동 · 전용 84.98㎡ · 15/35층</p>
+            <div class="dark-prop-grid">
+              <div>
+                <div class="dark-label">최저매각가</div>
+                <div class="dark-val" id="mapCardMin">14억 8,000만원</div>
+              </div>
+              <div>
+                <div class="dark-label">예상 낙찰가</div>
+                <div class="dark-val" style="color:var(--accent-blue);" id="mapCardEst">17억 1,200만원</div>
+              </div>
+              <div>
+                <div class="dark-label">사건번호</div>
+                <div class="dark-val" id="mapCardCase">2024타경51823</div>
+              </div>
+              <div>
+                <div class="dark-label">매각기일</div>
+                <div class="dark-val" id="mapCardDate">2025.05.12</div>
+              </div>
+            </div>
+          </div>
+          <a href="#ai-detail" class="pill-white" style="margin-top:20px; width:100%;">
+            상세 AI 리포트 보기
+            <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. STOREFIT 3D FURNITURE PLACEMENT -->
+    <section class="panel storefit-panel" id="storefit" aria-label="스토어핏 3D 가구 배치 도구">
+      <div class="section-head">
+        <h2 class="section-title">스토어핏 3D 공간 배치</h2>
+        <p class="section-sub">
+          경매·공매 물건의 실제 전용면적을 그대로 불러와 집·매장 가구 배치를 3D로 바로 그려보세요.
+        </p>
+      </div>
+
+      <div class="storefit-grid">
+        <div class="storefit-cards">
+          <div class="sf-card">
+            <div class="sf-img-wrap">
+              <span class="sf-tag">상가 공매</span>
+              <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/12.webp" alt="cutout: front-facing 3D rendered two-storey commercial house" data-img="4" class="sf-img" />
+            </div>
+            <h3 class="sf-title">분당 정자동 1층 상가</h3>
+            <p class="sf-desc">카페·베이커리 테이블 24석 및 카운터 동선 3D 배치 가능</p>
+            <div class="sf-footer">
+              <div>
+                <div class="sf-area-label">전용면적</div>
+                <div class="sf-area-val">46.20 ㎡</div>
+              </div>
+              <button type="button" class="sf-btn" data-sf-area="46.20 ㎡ · 카페 24석">3D 열기</button>
+            </div>
+          </div>
+
+          <div class="sf-card">
+            <div class="sf-img-wrap">
+              <span class="sf-tag">법원경매</span>
+              <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/13.webp" alt="cutout: front-facing 3D rendered multi-storey apartment block" data-img="5" class="sf-img" />
+            </div>
+            <h3 class="sf-title">송파동 헬리오시티</h3>
+            <p class="sf-desc">거실 소파·식탁·서재 가구 실측 사이즈 그대로 배치 확인</p>
+            <div class="sf-footer">
+              <div>
+                <div class="sf-area-label">전용면적</div>
+                <div class="sf-area-val">84.98 ㎡</div>
+              </div>
+              <button type="button" class="sf-btn" data-sf-area="84.98 ㎡ · 3룸 거실">3D 열기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-render-stage">
+          <img
+            src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/14.jpg"
+            alt="illustration: 3D architectural render of a bright unfurnished room with pale grey walls"
+            data-img="6"
+            class="sf-render-img"
+          />
+          <div class="sf-plan-overlay">
+            <div class="sf-plan-top">
+              <span class="sf-room-tag" id="sfRoomLabel">84.98 ㎡ · 3룸 거실</span>
+              <span style="font-size:12px;color:var(--accent-blue);font-weight:700;">3D 실측 모드</span>
+            </div>
+            <div class="sf-plan-diagram">
+              <div class="sf-furniture-block">4인 소파 · 테이블</div>
+              <div class="sf-measure-label">4.85 m</div>
+              <div class="sf-measure-line"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-777);">
+              <span>가구 120+ 프리셋 지원</span>
+              <span>도면 즉시 저장</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STATISTICS -->
+    <section class="panel stats-panel" aria-label="리얼픽 주요 지표">
+      <div class="section-head">
+        <h2 class="section-title">숫자로 보는 리얼픽</h2>
+        <p class="section-sub">
+          <strong>법원경매</strong>는 매년 약 10만 건 이상 진행되며, <strong>온비드 공매</strong>는 연간 2만 건에 이릅니다.<br />
+          정확한 시세 비교와 AI 분석으로 안전한 입찰 결정을 돕습니다.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">28,000+</div>
+          <div class="stat-cap">법원경매 공고·예정 물건</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3,000+</div>
+          <div class="stat-cap">온비드 실시간 공매 물건</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100,000+</div>
+          <div class="stat-cap">누적 앱·웹 이용자</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. REVIEWS -->
+    <section class="panel reviews-panel" id="reviews" aria-label="사용자 리뷰">
+      <div class="section-head">
+        <h2 class="section-title">리얼픽을 사용한 사람들의 리뷰</h2>
+        <p class="section-sub">실제 경매 입찰자와 공인중개사가 남긴 생생한 후기입니다.</p>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-author">
+            <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/18.jpg" alt="김민준 프로필 사진" data-img="7" class="review-avatar" />
+            <div>
+              <div class="review-name">김민준</div>
+              <div class="review-meta">3개월 전 · 앱스토어</div>
+            </div>
+          </div>
+          <h3 class="review-title">경매 입찰 처음인데 정말 도움 많이 됐어요!</h3>
+          <p class="review-body">예상 낙찰가와 같은 단지 지난 낙찰 이력을 한눈에 볼 수 있어서 입찰가 산정이 훨씬 수월했습니다.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-author">
+            <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/19.jpg" alt="이서연 프로필 사진" data-img="8" class="review-avatar" />
+            <div>
+              <div class="review-name">이서연</div>
+              <div class="review-meta">2개월 전 · 앱스토어</div>
+            </div>
+          </div>
+          <h3 class="review-title">AI 의견 기능이 핵심만 정확히 짚어줘요!</h3>
+          <p class="review-body">복잡한 공고문도 장점과 위험 요소, 입찰 전 확인할 사항으로 나눠 정리해 주어 시간 절약이 큽니다.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-author">
+            <img src="https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/20.jpg" alt="박지훈 프로필 사진" data-img="9" class="review-avatar" />
+            <div>
+              <div class="review-name">박지훈</div>
+              <div class="review-meta">1개월 전 · 플레이스토어</div>
+            </div>
+          </div>
+          <h3 class="review-title">상가 공매 볼 때 스토어핏이 정말 유용합니다</h3>
+          <p class="review-body">면적으로 바로 3D 매장 배치를 그려볼 수 있어 임차인에게 제안할 때 신뢰도가 확 올라갑니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="panel footer-panel">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">리얼픽</div>
+          <p class="footer-desc">
+            법원경매·온비드 공매는 물론, 모든 부동산에 대해<br />
+            정확하고 즉각적인 데이터와 AI 분석을 제공합니다.
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Main</div>
+          <ul class="footer-links">
+            <li><a href="#">홈</a></li>
+            <li><a href="#listings">법원경매</a></li>
+            <li><a href="#listings">온비드 공매</a></li>
+            <li><a href="#map-finder">지도 검색</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Service</div>
+          <ul class="footer-links">
+            <li><a href="#ai-detail">AI 의견</a></li>
+            <li><a href="#storefit">스토어핏 3D</a></li>
+            <li><a href="#reviews">워치리스트</a></li>
+            <li><a href="#reviews">사용자 리뷰</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Etc</div>
+          <ul class="footer-links">
+            <li><a href="#">고객센터</a></li>
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">개인정보처리방침</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-info-badge">i</span>
+        <div>
+          Copyright © Union-one Inc. All Rights Reserved.<br />
+          (주)유니온원 | 대표 : 하상준 | Email : hi@realpick.ai | Tel : 070-4242-5678 | 사업자등록번호 : 220-86-02992<br />
+          주소 : 서울특별시 마포구 토정로 22(신수동, HDC현대산업택지) 11층(1103호) | 개인정보관리책임자 : 하상준
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Hero Scope Tabs & Quick Tags
+      const scopeTabs = document.querySelectorAll('.scope-tab');
+      scopeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          scopeTabs.forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+        });
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      document.querySelectorAll('.quick-tag').forEach((tag) => {
+        tag.addEventListener('click', () => {
+          searchInput.value = tag.dataset.query || '';
+          searchInput.focus();
+        });
+      });
+
+      document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // 2. Listing Filter Tabs
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('#listingGrid .prop-card');
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          const key = tab.dataset.filter;
+          cards.forEach((card) => {
+            const cats = card.dataset.category || '';
+            card.style.display = key === 'all' || cats.includes(key) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // 3. Interactive Map Pins
+      const pinData = [
+        {
+          type: '법원경매 · A등급',
+          disc: '시세 -24%',
+          title: '송파동 헬리오시티 108동',
+          sub: '서울 송파구 송파동 · 전용 84.98㎡ · 15/35층',
+          min: '14억 8,000만원',
+          est: '17억 1,200만원',
+          caseNo: '2024타경51823',
+          date: '2025.05.12',
+          img: 'https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/11.jpg'
+        },
+        {
+          type: '법원경매 · A등급',
+          disc: '시세 -29%',
+          title: '대치동 선경아파트 4동',
+          sub: '서울 강남구 대치동 · 전용 84.50㎡ · 8/15층',
+          min: '9억 2,000만원',
+          est: '11억 4,500만원',
+          caseNo: '2024타경60912',
+          date: '2025.05.16',
+          img: 'https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/15.jpg'
+        },
+        {
+          type: '온비드 공매 · B등급',
+          disc: '시세 -21%',
+          title: '삼성동 테헤란로 1층 상가',
+          sub: '서울 강남구 삼성동 · 전용 41.20㎡ · 1/12층',
+          min: '6억 7,200만원',
+          est: '7억 4,900만원',
+          caseNo: '캠코 2025-04128',
+          date: '2025.05.11',
+          img: 'https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/16.jpg'
+        },
+        {
+          type: '공고 전 예정 · A등급',
+          disc: '시세 -19%',
+          title: '잠실동 리센츠 215동',
+          sub: '서울 송파구 잠실동 · 전용 59.99㎡ · 19/30층',
+          min: '11억 4,000만원',
+          est: '13억 2,000만원',
+          caseNo: '2025타경10284',
+          date: '공고 예정',
+          img: 'https://images.tryjuice.ai/assets/gen_GLjNl-03zMHUVNZoj7AJREqR/17.jpg'
+        }
+      ];
+
+      const mapPins = document.querySelectorAll('.map-pin');
+      mapPins.forEach((pin) => {
+        pin.addEventListener('click', () => {
+          mapPins.forEach((p) => p.classList.remove('is-active'));
+          pin.classList.add('is-active');
+          const d = pinData[Number(pin.dataset.pin)] || pinData[0];
+          document.getElementById('mapCardType').textContent = d.type;
+          document.getElementById('mapCardDisc').textContent = d.disc;
+          document.getElementById('mapCardTitle').textContent = d.title;
+          document.getElementById('mapCardSub').textContent = d.sub;
+          document.getElementById('mapCardMin').textContent = d.min;
+          document.getElementById('mapCardEst').textContent = d.est;
+          document.getElementById('mapCardCase').textContent = d.caseNo;
+          document.getElementById('mapCardDate').textContent = d.date;
+          document.getElementById('mapCardImg').src = d.img;
+        });
+      });
+
+      // 4. Storefit Room Switcher
+      const sfLabel = document.getElementById('sfRoomLabel');
+      document.querySelectorAll('.sf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sfLabel.textContent = btn.dataset.sfArea || '84.98 ㎡ · 3룸 거실';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
